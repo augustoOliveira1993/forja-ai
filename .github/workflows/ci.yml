@@ -43,14 +43,18 @@ jobs:
       - name: Check workflow formatting
         run: pnpm exec prettier --check --ignore-path .gitignore .github/workflows/ci.yml
 
+      - name: Clear tracked TypeScript build metadata
+        run: |
+          node --input-type=module -e 'import { existsSync, unlinkSync } from "node:fs"; for (const file of ["packages/contracts/tsconfig.tsbuildinfo", "packages/core/tsconfig.tsbuildinfo", "packages/application/tsconfig.tsbuildinfo", "packages/workspace/tsconfig.tsbuildinfo"]) { if (existsSync(file)) unlinkSync(file); }'
+
+      - name: Build all packages
+        run: pnpm exec turbo run build --force
+
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Test
         run: pnpm test
-
-      - name: Build all packages
-        run: pnpm exec turbo run build --force
 
       - name: Pack, install, and smoke the CLI
         run: pnpm --filter @forja-ai/cli run smoke:pack
