@@ -1,0 +1,69 @@
+F001:T006 — validação final
+Data UTC: 2026-12-11
+Runtime: Node 24.13.1; pnpm 12.23.0; Windows
+Fixtures: somente diretórios únicos sob .tmp/; limpeza validada contra escape da raiz temporária.
+
+### Frozen install
+Comando: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 212ms using pnpm v12.23.0
+Exit code: 0
+
+### Build forçado
+Comando: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing c25ee94773446e4b
+@forja-ai/contracts:build: $ tsc -p tsconfig.json
+@forja-ai/core:build: cache bypass, force executing 30d658a95fbf6491
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache bypass, force executing 08ce34eb1c9090b6
+@forja-ai/cli:build: cache bypass, force executing a23fa273fa7a68f4
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: $ node scripts/build.mjs
+@forja-ai/workspace:build: cache bypass, force executing 352051767e72986b
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    6.175s 
+
+Exit code: 0
+
+### Typecheck
+Comando: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+### Testes
+Comando: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  10:22:58
+   Duration  2.22s (tests 60%, transform 19%, import 16%, worker 5%)
+
+Exit code: 0
+
+### Lint
+Comando: pnpm lint
+$ eslint .
+Exit code: 0
+
+### Format check
+Comando: pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+

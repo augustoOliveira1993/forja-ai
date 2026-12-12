@@ -1,0 +1,167 @@
+schemaVersion: 1
+featureId: F010
+revision: 1
+tasks:
+- id: T001
+  legacyId: F010-T01
+  title: Criar app Next.js e estrutura feature-based
+  requirementIds:
+  - REQ-001
+  acceptanceIds:
+  - AC-001
+  dependencies: []
+  allowedPaths:
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T002
+  legacyId: F010-T02
+  title: Definir casos de uso read-only e contrato de projeções
+  requirementIds:
+  - REQ-002
+  acceptanceIds:
+  - AC-002
+  dependencies:
+  - T001
+  allowedPaths:
+  - packages/application/**
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T003
+  legacyId: F010-T03
+  title: Criar visão geral, seleção de projetos e Kanban
+  requirementIds:
+  - REQ-003
+  acceptanceIds:
+  - AC-003
+  dependencies:
+  - T002
+  allowedPaths:
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T004
+  legacyId: F010-T04
+  title: Criar detalhe de feature, DAG e matriz de rastreabilidade
+  requirementIds:
+  - REQ-004
+  acceptanceIds:
+  - AC-004
+  dependencies:
+  - T003
+  allowedPaths:
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T005
+  legacyId: F010-T05
+  title: Criar visualização de evidências e índice de artefatos
+  requirementIds:
+  - REQ-005
+  acceptanceIds:
+  - AC-005
+  dependencies:
+  - T004
+  allowedPaths:
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T006
+  legacyId: F010-T06
+  title: Proteger servidor loopback, origem e sessão; testar acesso indevido
+  requirementIds:
+  - REQ-006
+  acceptanceIds:
+  - AC-006
+  dependencies:
+  - T005
+  allowedPaths:
+  - apps/dashboard/**
+  - tests/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T007
+  legacyId: F010-T07
+  title: Adicionar comandos de escrita apenas por guardas existentes
+  requirementIds:
+  - REQ-007
+  acceptanceIds:
+  - AC-007
+  dependencies:
+  - T006
+  allowedPaths:
+  - apps/dashboard/**
+  - packages/application/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T008
+  legacyId: F010-T08
+  title: Testar acessibilidade, estados vazios, erros e integração CLI/dashboard
+  requirementIds:
+  - REQ-008
+  acceptanceIds:
+  - AC-008
+  dependencies:
+  - T007
+  allowedPaths:
+  - tests/**
+  - apps/dashboard/**
+  - specs/F010-dashboard/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []

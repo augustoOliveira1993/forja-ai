@@ -1,0 +1,94 @@
+F001:T003 — validação final
+Data UTC: 2026-12-11
+Runtime: Node 24.13.1; pnpm 12.23.0; Windows
+
+### Build padrão
+Comando: pnpm build
+$ turbo run build
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache hit, replaying logs 018fa7ef0e3d866b
+@forja-ai/contracts:build: $ tsc -p tsconfig.json
+@forja-ai/core:build: cache hit, replaying logs 62617f9197b77194
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache miss, executing bc09774986704d8a
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache miss, executing 7da9e4d75bf525ef
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache miss, executing 465153d83fcc5f92
+@forja-ai/cli:build: $ esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/index.js
+@forja-ai/cli:build: 
+@forja-ai/cli:build:   dist\index.js  20b 
+@forja-ai/cli:build: 
+@forja-ai/cli:build: Done in 14ms
+
+ Tasks:    5 successful, 5 total
+Cached:    2 cached, 5 total
+  Time:    3.756s 
+
+Exit code: 0
+
+### Build sem cache
+Comando: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing 018fa7ef0e3d866b
+@forja-ai/contracts:build: $ tsc -p tsconfig.json
+@forja-ai/core:build: cache bypass, force executing 62617f9197b77194
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache bypass, force executing bc09774986704d8a
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache bypass, force executing 7da9e4d75bf525ef
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache bypass, force executing 465153d83fcc5f92
+@forja-ai/cli:build: $ esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/index.js
+@forja-ai/cli:build: 
+@forja-ai/cli:build:   dist\index.js  20b 
+@forja-ai/cli:build: 
+@forja-ai/cli:build: Done in 13ms
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    6.267s 
+
+Exit code: 0
+
+### Typecheck
+Comando: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+### Testes
+Comando: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  10:05:14
+   Duration  453ms (import 45%, transform 26%, worker 20%, tests 9%, environment 1%)
+
+Exit code: 0
+
+### Lint
+Comando: pnpm lint
+$ eslint .
+Exit code: 0
+
+### Format check
+Comando: pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+

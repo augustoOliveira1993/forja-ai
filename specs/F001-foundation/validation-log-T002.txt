@@ -1,0 +1,116 @@
+F001:T002 — validação final
+Data UTC: 2026-12-11
+Runtime: Node 24.13.1; pnpm 12.23.0; Windows
+
+### Frozen install
+Comando: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 164ms using pnpm v12.23.0
+Exit code: 0
+
+### Lint
+Comando: pnpm lint
+$ eslint .
+Exit code: 0
+
+### Format check
+Comando: pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+### Typecheck
+Comando: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+### Tests
+Comando: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+No test files found, exiting with code 0
+
+include: **/*.{test,spec}.ts
+exclude:  **/node_modules/**, **/dist/**, **/.tmp/**
+
+Exit code: 0
+
+### Build
+Comando: pnpm build
+$ turbo run build
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache hit, replaying logs b0b9298012b56a5e
+@forja-ai/contracts:build: $ tsc -p tsconfig.json
+@forja-ai/core:build: cache hit, replaying logs 8fb375828012704e
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache hit, replaying logs e5fbbb76d8ea168f
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache hit, replaying logs 89ca0ec4183e431d
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache hit, replaying logs d3681fb185c37ef3
+@forja-ai/cli:build: $ esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/index.js
+@forja-ai/cli:build: 
+@forja-ai/cli:build:   dist\index.js  20b 
+@forja-ai/cli:build: 
+@forja-ai/cli:build: Done in 21ms
+
+ Tasks:    5 successful, 5 total
+Cached:    5 cached, 5 total
+  Time:    141ms >>> FULL TURBO
+
+Exit code: 0
+
+### Workspace inventory
+Comando: pnpm -r list --depth -1
+forja-ai@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai (PRIVATE)
+
+@forja-ai/contracts@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\packages\contracts (PRIVATE)
+
+@forja-ai/core@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\packages\core (PRIVATE)
+
+@forja-ai/application@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\packages\application (PRIVATE)
+
+@forja-ai/workspace@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\packages\workspace (PRIVATE)
+
+@forja-ai/cli@0.1.0 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\apps\cli (PRIVATE)
+Exit code: 0
+
+### Build sem cache
+Comando: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing b0b9298012b56a5e
+@forja-ai/contracts:build: $ tsc -p tsconfig.json
+@forja-ai/core:build: cache bypass, force executing 8fb375828012704e
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache bypass, force executing e5fbbb76d8ea168f
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache bypass, force executing 89ca0ec4183e431d
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache bypass, force executing d3681fb185c37ef3
+@forja-ai/cli:build: $ esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/index.js
+@forja-ai/cli:build: 
+@forja-ai/cli:build:   dist\index.js  20b 
+@forja-ai/cli:build: 
+@forja-ai/cli:build: Done in 14ms
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    6.89s 
+
+Exit code: 0
+

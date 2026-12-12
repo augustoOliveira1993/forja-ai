@@ -1,0 +1,169 @@
+schemaVersion: 1
+featureId: F009
+revision: 1
+tasks:
+- id: T001
+  legacyId: F009-T01
+  title: Verificar versão e compatibilidade do SDK MCP, registrar ADR
+  requirementIds:
+  - REQ-001
+  acceptanceIds:
+  - AC-001
+  dependencies: []
+  allowedPaths:
+  - docs/adr/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T002
+  legacyId: F009-T02
+  title: Criar servidor local stdio com composição dos casos de uso
+  requirementIds:
+  - REQ-002
+  acceptanceIds:
+  - AC-002
+  dependencies:
+  - T001
+  allowedPaths:
+  - apps/mcp-server/**
+  - packages/application/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T003
+  legacyId: F009-T03
+  title: Expor ferramentas de leitura com schemas e testes
+  requirementIds:
+  - REQ-003
+  acceptanceIds:
+  - AC-003
+  dependencies:
+  - T002
+  allowedPaths:
+  - apps/mcp-server/**
+  - tests/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T004
+  legacyId: F009-T04
+  title: Implementar ferramenta de transição opcional com revisão e autorização
+  requirementIds:
+  - REQ-004
+  acceptanceIds:
+  - AC-004
+  dependencies:
+  - T003
+  allowedPaths:
+  - apps/mcp-server/**
+  - packages/application/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T005
+  legacyId: F009-T05
+  title: Documentar configuração em Codex e testar sessão real quando disponível
+  requirementIds:
+  - REQ-005
+  acceptanceIds:
+  - AC-005
+  dependencies:
+  - T004
+  allowedPaths:
+  - docs/usage/**
+  - tests/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T006
+  legacyId: F009-T06
+  title: Descobrir contrato do Project Tasks MCP sem presumir endpoints
+  requirementIds:
+  - REQ-006
+  acceptanceIds:
+  - AC-006
+  dependencies:
+  - T005
+  allowedPaths:
+  - docs/adr/**
+  - docs/usage/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T007
+  legacyId: F009-T07
+  title: Implementar bridge opcional idempotente, projeção e relatório de conflitos
+  requirementIds:
+  - REQ-007
+  acceptanceIds:
+  - AC-007
+  dependencies:
+  - T006
+  allowedPaths:
+  - packages/integrations/**
+  - apps/mcp-server/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T008
+  legacyId: F009-T08
+  title: Testar erros de integração, dados não confiáveis e desconexão
+  requirementIds:
+  - REQ-008
+  acceptanceIds:
+  - AC-008
+  dependencies:
+  - T007
+  allowedPaths:
+  - tests/**
+  - specs/F009-mcp-integration/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []

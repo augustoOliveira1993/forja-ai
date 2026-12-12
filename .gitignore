@@ -1,0 +1,8 @@
+node_modules/
+dist/
+**/dist/
+.turbo/
+.vitest/
+coverage/
+.tmp/
+pnpm-debug.log

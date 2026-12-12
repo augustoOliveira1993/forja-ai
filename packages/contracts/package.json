@@ -1,0 +1,21 @@
+{
+  "name": "@forja-ai/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && pnpm run schema:export",
+    "schema:export": "node scripts/export-schemas.mjs && pnpm exec prettier --write ../../schemas/v1/project-config.schema.json ../../schemas/v1/workspace-manifest.schema.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

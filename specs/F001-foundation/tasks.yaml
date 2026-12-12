@@ -1,0 +1,207 @@
+schemaVersion: 1
+featureId: F001
+revision: 2
+tasks:
+  - id: T001
+    legacyId: F001-T01
+    title: Registrar ADR de arquitetura, runtime e licença em docs/adr/
+    requirementIds:
+      - REQ-001
+    acceptanceIds:
+      - AC-001
+    dependencies: []
+    allowedPaths:
+      - docs/adr/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+    status: done
+    evidenceIds:
+      - EV-F001-T001-001
+  - id: T002
+    legacyId: F001-T02
+    title: Criar workspace, TypeScript strict/ESM, lint, format, Vitest/Vite, Turbo e build da CLI
+    requirementIds:
+      - REQ-002
+    acceptanceIds:
+      - AC-002
+    dependencies:
+      - T001
+    allowedPaths:
+      - package.json
+      - pnpm-workspace.yaml
+      - turbo.json
+      - tsconfig*.json
+      - eslint.config.*
+      - vitest.config.*
+      - .prettier*
+      - pnpm-lock.yaml
+      - .gitignore
+      - packages/**
+      - apps/cli/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - lint
+      - format
+      - typecheck
+      - test
+      - build
+    status: done
+    evidenceIds:
+      - EV-F001-T002-001
+      - EV-F001-T002-002
+  - id: T003
+    legacyId: F001-T03
+    title: Criar contracts, core e application com dependências unidirecionais
+    requirementIds:
+      - REQ-003
+    acceptanceIds:
+      - AC-003
+    dependencies:
+      - T002
+    allowedPaths:
+      - packages/contracts/**
+      - packages/core/**
+      - packages/application/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - test
+    status: done
+    evidenceIds:
+      - EV-F001-T003-001
+  - id: T004
+    legacyId: F001-T04
+    title: Implementar erros tipados, códigos de saída e logger sanitizado
+    requirementIds:
+      - REQ-004
+    acceptanceIds:
+      - AC-004
+    dependencies:
+      - T003
+    allowedPaths:
+      - packages/core/**
+      - packages/contracts/**
+      - apps/cli/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - test
+    status: done
+    evidenceIds:
+      - EV-F001-T004-001
+  - id: T005
+    legacyId: F001-T05
+    title: Criar CLI, help, version e suporte a JSON
+    requirementIds:
+      - REQ-005
+    acceptanceIds:
+      - AC-005
+    dependencies:
+      - T004
+    allowedPaths:
+      - apps/cli/**
+      - tests/e2e/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - test
+    status: done
+    evidenceIds:
+      - EV-F001-T005-001
+  - id: T006
+    legacyId: F001-T06
+    title: Criar pacote workspace e validar raiz e caminhos
+    requirementIds:
+      - REQ-006
+    acceptanceIds:
+      - AC-006
+    dependencies:
+      - T003
+    allowedPaths:
+      - packages/workspace/**
+      - packages/application/**
+      - tests/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - test
+      - security
+    status: done
+    evidenceIds:
+      - EV-F001-T006-001
+  - id: T007
+    legacyId: F001-T07
+    title: Criar schemas v1 de configuração e manifesto
+    requirementIds:
+      - REQ-007
+    acceptanceIds:
+      - AC-007
+    dependencies:
+      - T003
+    allowedPaths:
+      - packages/contracts/**
+      - schemas/**
+      - tests/**
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - test
+      - contract
+    status: done
+    evidenceIds:
+      - EV-F001-T007-001
+  - id: T008
+    legacyId: F001-T08
+    title: Configurar CI Windows/Linux/macOS, build e smoke test do tarball npm
+    requirementIds:
+      - REQ-008
+    acceptanceIds:
+      - AC-008
+    dependencies:
+      - T005
+      - T006
+      - T007
+    allowedPaths:
+      - .github/workflows/**
+      - apps/cli/**
+      - tests/**
+      - .tmp/**
+      - .gitignore
+      - docs/usage/**
+      - README.md
+      - specs/F001-foundation/**
+      - docs/development/progress.md
+      - specs/index.md
+      - CHANGELOG.md
+    checks:
+      - review
+      - build
+      - test
+      - pack
+      - ci
+    status: in_progress
+    evidenceIds:
+      - EV-F001-T008-001

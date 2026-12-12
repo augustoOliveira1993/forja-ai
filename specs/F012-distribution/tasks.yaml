@@ -1,0 +1,195 @@
+schemaVersion: 1
+featureId: F012
+revision: 1
+tasks:
+- id: T001
+  legacyId: F012-T01
+  title: Definir política SemVer, suporte, migrações e depreciação
+  requirementIds:
+  - REQ-001
+  acceptanceIds:
+  - AC-001
+  dependencies: []
+  allowedPaths:
+  - docs/usage/**
+  - docs/adr/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T002
+  legacyId: F012-T02
+  title: Implementar migrate com preview, backup e rollback testado
+  requirementIds:
+  - REQ-002
+  acceptanceIds:
+  - AC-002
+  dependencies:
+  - T001
+  allowedPaths:
+  - packages/workspace/**
+  - apps/cli/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T003
+  legacyId: F012-T03
+  title: Revisar threat model, dependências, licenças e SBOM
+  requirementIds:
+  - REQ-003
+  acceptanceIds:
+  - AC-003
+  dependencies:
+  - T002
+  allowedPaths:
+  - docs/security/**
+  - tests/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T004
+  legacyId: F012-T04
+  title: Concluir documentação de instalação, atualização, recuperação e exemplos
+  requirementIds:
+  - REQ-004
+  acceptanceIds:
+  - AC-004
+  dependencies:
+  - T003
+  allowedPaths:
+  - docs/usage/**
+  - examples/**
+  - README.md
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T005
+  legacyId: F012-T05
+  title: Executar piloto greenfield, legado e monorepo Saldo em Dia em ambiente autorizado
+  requirementIds:
+  - REQ-005
+  acceptanceIds:
+  - AC-005
+  dependencies:
+  - T004
+  allowedPaths:
+  - examples/**
+  - docs/development/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T006
+  legacyId: F012-T06
+  title: Executar matriz E2E, desempenho e testes de regressão completos
+  requirementIds:
+  - REQ-006
+  acceptanceIds:
+  - AC-006
+  dependencies:
+  - T005
+  allowedPaths:
+  - tests/**
+  - .github/workflows/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T007
+  legacyId: F012-T07
+  title: Verificar namespace npm, marca e licença; configurar publicação com aprovação
+  requirementIds:
+  - REQ-007
+  acceptanceIds:
+  - AC-007
+  dependencies:
+  - T006
+  allowedPaths:
+  - docs/adr/**
+  - .github/workflows/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T008
+  legacyId: F012-T08
+  title: Gerar release candidate, checksums, changelog e checklist de publicação
+  requirementIds:
+  - REQ-008
+  acceptanceIds:
+  - AC-008
+  dependencies:
+  - T007
+  allowedPaths:
+  - CHANGELOG.md
+  - docs/development/**
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T009
+  legacyId: F012-T09
+  title: Publicar somente após autorização explícita; criar issue template e política
+    de vulnerabilidades
+  requirementIds:
+  - REQ-009
+  acceptanceIds:
+  - AC-009
+  dependencies:
+  - T008
+  allowedPaths:
+  - docs/development/**
+  - .github/**
+  - SECURITY.md
+  - specs/F012-distribution/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []

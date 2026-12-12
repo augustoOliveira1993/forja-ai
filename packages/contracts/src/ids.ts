@@ -1,0 +1,9 @@
+export type ProjectId = string;
+export type FeatureId = string;
+export type RequirementId = string;
+export type AcceptanceCriterionId = string;
+export type TaskId = string;
+export type EvidenceId = string;
+export type ArtifactId = string;
+export type IsoDateTime = string;
+export type Sha256Digest = string;

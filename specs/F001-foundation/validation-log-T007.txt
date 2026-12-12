@@ -1,0 +1,157 @@
+F001:T007 — validação final
+Data UTC: 2026-12-11
+Runtime: Node 24.13.1; pnpm 12.23.0; Windows
+Dependência: zod 4.6.7, instalada do registry oficial e fixada no lockfile.
+
+### Frozen install
+Comando: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 163ms using pnpm v12.23.0
+Exit code: 0
+
+### Build forçado e geração JSON Schema
+Comando: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing fe77756e4068bb77
+@forja-ai/contracts:build: $ tsc -p tsconfig.json && node scripts/export-schemas.mjs
+@forja-ai/core:build: cache bypass, force executing 6e3505634cb69cc5
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache bypass, force executing 8d8b5f0c515c8e1c
+@forja-ai/application:build: cache bypass, force executing e121d7f2517a522e
+@forja-ai/cli:build: $ node scripts/build.mjs
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache bypass, force executing a8b6ff4ab0be3541
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    8.608s 
+
+Exit code: 0
+
+### Typecheck
+Comando: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+### Testes
+Comando: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+
+ Test Files  7 passed (7)
+      Tests  28 passed (28)
+   Start at  10:30:05
+   Duration  2.05s (tests 41%, import 40%, transform 15%, worker 4%)
+
+Exit code: 0
+
+### Lint
+Comando: pnpm lint
+$ eslint .
+Exit code: 0
+
+### Format check
+Comando: pnpm format:check
+$ prettier --check .
+Checking formatting...
+[warn] schemas/v1/project-config.schema.json
+[warn] schemas/v1/workspace-manifest.schema.json
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.
+[ELIFECYCLE] Command failed with exit code 1.
+Exit code: 1
+
+
+## Revalidação após correção do exportador — 2026-12-11 10:32:20 -03:00
+
+### Frozen install
+Command: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × Command "install --frozen-lockfile --registry=https://registry.npmjs.org/" not found
+
+Exit code: 1
+
+Invocation note: the first revalidation harness mis-splatted pnpm arguments and did not execute install; rerunning each command with literal arguments.
+
+### Frozen install — retry
+Command: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 169ms using pnpm v12.23.0
+Exit code: 0
+
+
+### Build — retry
+Command: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing ad49b4fcc8fb5218
+@forja-ai/contracts:build: $ tsc -p tsconfig.json && pnpm run schema:export
+@forja-ai/contracts:build: $ node scripts/export-schemas.mjs && pnpm exec prettier --write ../../schemas/v1/project-config.schema.json ../../schemas/v1/workspace-manifest.schema.json
+@forja-ai/contracts:build: ../../schemas/v1/project-config.schema.json 31ms
+@forja-ai/contracts:build: ../../schemas/v1/workspace-manifest.schema.json 3ms
+@forja-ai/core:build: cache bypass, force executing 4b7ffb5562b16893
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: cache bypass, force executing c4aa2b4517546895
+@forja-ai/application:build: cache bypass, force executing 6cffb827c020a18f
+@forja-ai/cli:build: $ node scripts/build.mjs
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/workspace:build: cache bypass, force executing da428971846bfae6
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    19.029s 
+
+Exit code: 0
+
+
+### Typecheck — retry
+Command: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+
+### Tests — retry
+Command: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+
+ Test Files  7 passed (7)
+      Tests  28 passed (28)
+   Start at  10:33:15
+   Duration  5.62s (import 47%, tests 37%, transform 13%, worker 3%)
+
+Exit code: 0
+
+
+### Lint — retry
+Command: pnpm lint
+$ eslint .
+Exit code: 0
+
+
+### Format check — retry
+Command: pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+

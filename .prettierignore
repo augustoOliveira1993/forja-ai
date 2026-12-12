@@ -1,0 +1,15 @@
+.agents/**
+.claude/**
+.forja/**
+.github/**
+.tmp/**
+artifacts/**
+catalog/**
+docs/**
+specs/**
+*.md
+pnpm-lock.yaml
+node_modules/**
+**/dist/**
+**/coverage/**
+**/.turbo/**

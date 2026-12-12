@@ -1,0 +1,169 @@
+schemaVersion: 1
+featureId: F004
+revision: 1
+tasks:
+- id: T001
+  legacyId: F004-T01
+  title: Definir schemas de tasks, workflow, approval e eventos
+  requirementIds:
+  - REQ-001
+  acceptanceIds:
+  - AC-001
+  dependencies: []
+  allowedPaths:
+  - packages/contracts/**
+  - schemas/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T002
+  legacyId: F004-T02
+  title: Implementar DAG, detecção de ciclos e dependências cruzadas
+  requirementIds:
+  - REQ-002
+  acceptanceIds:
+  - AC-002
+  dependencies:
+  - T001
+  allowedPaths:
+  - packages/task-engine/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T003
+  legacyId: F004-T03
+  title: Implementar estados e guardas com testes de todas as transições
+  requirementIds:
+  - REQ-003
+  acceptanceIds:
+  - AC-003
+  dependencies:
+  - T002
+  allowedPaths:
+  - packages/workflow-engine/**
+  - packages/task-engine/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T004
+  legacyId: F004-T04
+  title: Criar profiles Lite/Standard/Enterprise e guardas de risco mínimo
+  requirementIds:
+  - REQ-004
+  acceptanceIds:
+  - AC-004
+  dependencies:
+  - T003
+  allowedPaths:
+  - catalog/profiles/**
+  - catalog/workflows/**
+  - packages/workflow-engine/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T005
+  legacyId: F004-T05
+  title: Implementar análise integrada e digest de definição imutável
+  requirementIds:
+  - REQ-005
+  acceptanceIds:
+  - AC-005
+  dependencies:
+  - T004
+  allowedPaths:
+  - packages/workflow-engine/**
+  - packages/spec-engine/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T006
+  legacyId: F004-T06
+  title: Implementar approve, workflow next, task next/start/block e status
+  requirementIds:
+  - REQ-006
+  acceptanceIds:
+  - AC-006
+  dependencies:
+  - T005
+  allowedPaths:
+  - apps/cli/**
+  - packages/application/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T007
+  legacyId: F004-T07
+  title: Gerar tasks.md e report de dependências
+  requirementIds:
+  - REQ-007
+  acceptanceIds:
+  - AC-007
+  dependencies:
+  - T006
+  allowedPaths:
+  - packages/task-engine/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []
+- id: T008
+  legacyId: F004-T08
+  title: Testar concorrência, revisão obsoleta, recovery e edição de projeção
+  requirementIds:
+  - REQ-008
+  acceptanceIds:
+  - AC-008
+  dependencies:
+  - T007
+  allowedPaths:
+  - tests/**
+  - specs/F004-task-workflow/**
+  - docs/development/progress.md
+  - specs/index.md
+  - CHANGELOG.md
+  checks:
+  - review
+  - test
+  status: pending
+  evidenceIds: []

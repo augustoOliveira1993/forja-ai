@@ -1,0 +1,25 @@
+{
+  "name": "@forja-ai/cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist/**"
+  ],
+  "bin": {
+    "forja": "./dist/index.js"
+  },
+  "dependencies": {
+    "commander": "15.1.0"
+  },
+  "devDependencies": {
+    "@forja-ai/core": "workspace:*",
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke:pack": "node scripts/pack-smoke.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

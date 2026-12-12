@@ -1,0 +1,98 @@
+# Evidências T008 — 2026-12-11 10:44:25 -03:00
+
+
+## Frozen install
+Command: pnpm install --frozen-lockfile --registry=https://registry.npmjs.org/
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3m ago)
+Lockfile is up to date, resolution step is skipped
+Done in 325ms using pnpm v12.23.0
+Exit code: 0
+
+## Build
+Command: pnpm exec turbo run build --force
+
+   • turbo 2.11.14
+   • Packages in scope: @forja-ai/application, @forja-ai/cli, @forja-ai/contracts, @forja-ai/core, @forja-ai/workspace
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@forja-ai/contracts:build: cache bypass, force executing ad49b4fcc8fb5218
+@forja-ai/contracts:build: $ tsc -p tsconfig.json && pnpm run schema:export
+@forja-ai/contracts:build: $ node scripts/export-schemas.mjs && pnpm exec prettier --write ../../schemas/v1/project-config.schema.json ../../schemas/v1/workspace-manifest.schema.json
+@forja-ai/contracts:build: ../../schemas/v1/project-config.schema.json 56ms
+@forja-ai/contracts:build: ../../schemas/v1/workspace-manifest.schema.json 2ms
+@forja-ai/core:build: cache bypass, force executing 4b7ffb5562b16893
+@forja-ai/core:build: $ tsc -p tsconfig.json
+@forja-ai/application:build: cache bypass, force executing 6cffb827c020a18f
+@forja-ai/cli:build: cache bypass, force executing bd6bf62251a27d2f
+@forja-ai/application:build: $ tsc -p tsconfig.json
+@forja-ai/cli:build: $ node scripts/build.mjs
+@forja-ai/workspace:build: cache bypass, force executing da428971846bfae6
+@forja-ai/workspace:build: $ tsc -p tsconfig.json
+
+ Tasks:    5 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    11.195s 
+
+Exit code: 0
+
+## Typecheck
+Command: pnpm typecheck
+$ tsc --noEmit -p tsconfig.json
+Exit code: 0
+
+## Tests
+Command: pnpm test
+$ vitest run --passWithNoTests
+
+ RUN  v5.1.2 C:/Users/augusto.oliveira/dev/pessoal/forja-ai
+
+
+ Test Files  7 passed (7)
+      Tests  28 passed (28)
+   Start at  10:44:47
+   Duration  2.11s (import 43%, tests 40%, transform 14%, worker 3%)
+
+Exit code: 0
+
+## Lint
+Command: pnpm lint
+$ eslint .
+Exit code: 0
+
+## Format check
+Command: pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+## Workflow YAML/format
+Command: pnpm exec prettier --check --ignore-path .gitignore .github/workflows/ci.yml
+Checking formatting...
+All matched files use Prettier code style!
+Exit code: 0
+
+## Tarball pack/install/CLI smoke
+Command: pnpm --filter @forja-ai/cli run smoke:pack
+$ node scripts/pack-smoke.mjs
+PASS tarball forja-ai-cli-0.1.0.tgz; instalação limpa; bin forja --help e --version 0.1.0
+Exit code: 0
+
+## Verificações complementares observadas no Windows
+
+O primeiro smoke automatizado retornou 1 porque `relative` foi importado de `node:fs`; a importação foi movida para `node:path` e a repetição registrada acima retornou 0.
+
+Comando npm direto, além do smoke pnpm:
+- `npm install --prefix .tmp\pack-install-01234ec58ca5414b8072a43786fc2e57 C:\Users\augusto.oliveira\dev\pessoal\forja-ai\.tmp\pack-investigate-046a11ede7a947789b694f4833ae184b\forja-ai-cli-0.1.0.tgz --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/` — exit 0; adicionou 2 pacotes.
+- `npm exec --prefix .tmp\pack-install-01234ec58ca5414b8072a43786fc2e57 -- forja --help` — exit 0.
+- `npm exec --prefix .tmp\pack-install-01234ec58ca5414b8072a43786fc2e57 -- forja --version` — exit 0; versão `0.1.0`.
+
+A execução do workflow em GitHub Actions não foi iniciada: requer enviar o workflow ao remoto, ação fora da autorização atual. Assim, Linux e macOS permanecem pendentes para a matriz remota; macOS também não está disponível localmente.
+
+## Verificações finais de configuração e registro
+
+- `pnpm format:check` após as alterações de T008/progresso — exit 0.
+- `pnpm exec prettier --check --ignore-path .gitignore .github/workflows/ci.yml specs/F001-foundation/tasks.yaml specs/F001-foundation/tasks.md specs/F001-foundation/validation.md docs/development/progress.md specs/index.md` — exit 0; parser YAML e documentos atualizados passaram.
+- `rg -n 'ubuntu-latest|windows-latest|macos-latest' .github/workflows/ci.yml` — exit 0; matriz declara Ubuntu, Windows e macOS.
